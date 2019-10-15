@@ -10,6 +10,6 @@ Defines special terminology used by MOODeration.
 
 **Participant Mood Event:** consists of a *mood event* and a *participant*.
 
-**Recent mood events:**  shows a list of the latest *participant mood events* for each participant the current user is following, in reverse chronological order.
+**Recent mood events:**  shows a list of the latest *participant mood event* for each participant the current user is following, in reverse chronological order.
 
 **Social Situation:** who the user was with during a given mood event. Can be one of: alone, with one other person, with two to several people, or with a crowd.
