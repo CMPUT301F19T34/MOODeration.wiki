@@ -3,10 +3,10 @@
 The tasks that were completed for this sprint.
 
 ### Unattributed
-* GitHub team
-* MOODeration GitHub Repository
 
 ### Alex
+* GitHub team and repository
+* UML diagram
 
 ### Animesh
 * UI Mockup
@@ -18,6 +18,7 @@ The tasks that were completed for this sprint.
 * UI Mockup
 
 ### Mitchell
+* GitHub team and repository
 * Slack channel for the team
 * UML diagram
 * Glossary page
@@ -30,11 +31,6 @@ The tasks that were completed for this sprint.
 ## To Do
 
 The tasks to be completed for the next sprint.
-
-### Unassigned
-* Choose a development workflow that will be strictly enforced
-  * Make a code review checklist that must be completed before a merge
-  * JavaDocs, Code Style, Android Best Practices, etc
 
 ### Alex
 * Create a permanent development branch
@@ -60,10 +56,8 @@ The tasks to be completed for the next sprint.
 
 ### Ryan
 * Create a permanent development branch
-* User Story Rationales
-* Migrate product backlog to GitHub's issue tracker
-* Move *UI-mockups* to the *doc* folder
-* Add a license to the project
+* User Story Rationales and migrate product backlog to GitHub's issue tracker
+* Add a license to the project and housekeeping
 * Create an android studio project
 
 ## Misc. Notes
