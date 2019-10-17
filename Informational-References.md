@@ -1,4 +1,3 @@
-## Informational References
 **TODO:** provide a list of useful informational references
 
 ## Competitive Products
