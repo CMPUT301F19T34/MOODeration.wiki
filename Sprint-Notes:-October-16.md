@@ -2,8 +2,6 @@
 
 The tasks that were completed for this sprint.
 
-### Unattributed
-
 ### Alex
 * GitHub team and repository
 * UML diagram
