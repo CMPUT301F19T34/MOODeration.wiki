@@ -8,7 +8,7 @@
     2. Return to list
     3. Filter clicked
     4. Return to list 
-    5. View mood details
+    5. View mood details with options delete and edit
     6. Return to list
     7. Toggle to map
     8. Menu opened\
