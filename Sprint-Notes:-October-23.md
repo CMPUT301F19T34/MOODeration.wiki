@@ -33,3 +33,4 @@ The tasks to be completed for the next sprint.
 ### Ryan
 
 ## Misc. Notes
+* Discuss date and time formats for MoodEvents
