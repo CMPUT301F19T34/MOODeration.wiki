@@ -33,4 +33,5 @@ The tasks to be completed for the next sprint.
 ### Ryan
 
 ## Misc. Notes
-* Discuss date and time formats for MoodEvents
+* Discuss date and time formats for MoodEvents with TA
+* Should we be implementing a complete sign-in feature?
