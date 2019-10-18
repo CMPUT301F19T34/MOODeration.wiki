@@ -11,8 +11,10 @@ The tasks that were completed for this sprint.
 ### Glenn
 
 ### Mitchell
+* UML Diagram
 
 ### Ryan
+* Product Backlog
 
 ## To Do
 
