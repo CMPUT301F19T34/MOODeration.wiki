@@ -21,13 +21,15 @@ The most important things to include in your code are:
 2. Unit tests for all code that you implement.
 3. Intent tests for all new features.
 
-*Intent tests will be covered in a future lab.*
+[Javadoc Reference](https://www.oracle.com/technetwork/java/javase/documentation/index-137868.html)
 
-Do not break any existing tests.
+[JUnit Reference](https://junit.org/junit5/docs/current/user-guide/#writing-tests)
+
+*Intent tests will be covered in a future lab.*
 
 ## Before making a pull-request
 
-If the master branch is ahead of your branch, pull and merge the master branch, resolving any merge conflicts.
+If the master branch is ahead of your branch, pull and merge the master branch, resolving any merge conflicts. Run all tests and make sure that you do not break any existing functionality.
 
 ## Making a pull-request
 
