@@ -12,6 +12,8 @@ Before making any changes to the code, create a new branch. Give the branch a sh
 
 Make sure that your new branch is checked out before you start making making changes.
 
+It is a good idea to push your changes to this branch to github as you go along. This allows others to see what you are doing, and lets the CI server check your code (once we have that set up).
+
 ## Code Style and Testing
 
 Follow the [AOSP Java Code Style Guidelines](https://source.android.com/setup/contribute/code-style) when writing new code. I recommend that everyone takes a quick look at the guidelines before they start programming.
