@@ -23,11 +23,9 @@ The most important things to include in your code are:
 2. Unit tests for all code that you implement.
 3. Intent tests for all new features.
 
-[Javadoc Reference](https://www.oracle.com/technetwork/java/javase/documentation/index-137868.html)
-
-[JUnit Reference](https://junit.org/junit5/docs/current/user-guide/#writing-tests)
-
-*Intent tests will be covered in a future lab.*
+* [Javadoc](https://www.oracle.com/technetwork/java/javase/documentation/index-137868.html)
+* [JUnit](https://junit.org/junit5/docs/current/user-guide/#writing-tests)
+* [Robotium](https://github.com/RobotiumTech/robotium)
 
 ## Before making a pull-request
 
