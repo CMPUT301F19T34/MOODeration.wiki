@@ -35,6 +35,8 @@ The tasks to be completed for the next sprint.
 * Edit mood event details
 
 ### Mitchell
+* Accept/deny follow requests
+* Issue follow request
 
 ### Ryan
 * Allow the user to view their mood history
