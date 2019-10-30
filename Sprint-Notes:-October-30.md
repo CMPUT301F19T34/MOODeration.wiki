@@ -1,1 +1,39 @@
-TODO
+## Completed
+
+The tasks that were completed for this sprint.
+
+### Alex
+
+### Animesh
+
+### Evan
+
+### Glenn
+* View mood event details
+
+### Mitchell
+
+### Ryan
+* Allow the user to view their mood history
+* Allow a user to add a MoodEvent to their mood history
+* Add an optional social situation field to each MoodEvent
+* Add an optional reason field to each MoodEvent
+* Develop unit tests and intent tests
+
+## To Do
+
+The tasks to be completed for the next sprint.
+
+### Alex
+
+### Animesh
+
+### Evan
+
+### Glenn
+
+### Mitchell
+
+### Ryan
+
+## Misc. Notes
