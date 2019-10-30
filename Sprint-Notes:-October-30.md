@@ -35,5 +35,7 @@ The tasks to be completed for the next sprint.
 ### Mitchell
 
 ### Ryan
+* Implement continuous integration in my feature branch
+* Create pull-request with master
 
 ## Misc. Notes
