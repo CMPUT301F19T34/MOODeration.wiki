@@ -37,6 +37,11 @@ The tasks to be completed for the next sprint.
 ### Mitchell
 
 ### Ryan
+* Allow the user to view their mood history
+* Allow a user to add a MoodEvent to their mood history
+* Add an optional social situation field to each MoodEvent
+* Add an optional reason field to each MoodEvent
+* Develop unit tests and intent tests
 
 ## Misc. Notes
 * Discussed data base design (Add outline of final decision)
