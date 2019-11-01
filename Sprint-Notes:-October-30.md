@@ -7,6 +7,7 @@ The tasks that were completed for this sprint.
 ### Animesh
 
 ### Evan
+* Attach location to mood events
 
 ### Glenn
 * View mood event details
@@ -29,6 +30,7 @@ The tasks to be completed for the next sprint.
 ### Animesh
 
 ### Evan
+* Integrate location attachment to mood event creation
 
 ### Glenn
 
