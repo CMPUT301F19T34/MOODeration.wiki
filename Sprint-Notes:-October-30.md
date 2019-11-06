@@ -34,7 +34,7 @@ The tasks to be completed for the next sprint.
 * Integrate location attachment to mood event creation
 
 ### Glenn
-
+* Edit mood event details
 ### Mitchell
  * Get database + database tests working
  * Browse other users and view their profiles
