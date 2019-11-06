@@ -13,6 +13,7 @@ The tasks that were completed for this sprint.
 * View mood event details
 
 ### Mitchell
+ * Accept follow requests from other users
 
 ### Ryan
 * Allow the user to view their mood history
@@ -35,6 +36,9 @@ The tasks to be completed for the next sprint.
 ### Glenn
 
 ### Mitchell
+ * Get database + database tests working
+ * Browse other users and view their profiles
+ * Follow other user from profile
 
 ### Ryan
 * Implement continuous integration in my feature branch
