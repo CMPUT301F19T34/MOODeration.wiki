@@ -35,6 +35,7 @@ The tasks to be completed for the next sprint.
 
 ### Glenn
 * Edit mood event details
+* Test for editing mood events
 ### Mitchell
  * Get database + database tests working
  * Browse other users and view their profiles
