@@ -28,6 +28,7 @@ Work on completing the deleting of moods from the user history
 
 ### Evan
 * Implement location attachment intent tests.
+* Add definitions for follow and follower in glossary.
 
 ### Glenn
 
