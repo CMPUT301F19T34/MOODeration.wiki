@@ -7,6 +7,7 @@ The tasks that were completed for this sprint.
 ### Animesh
 
 ### Evan
+* Finish implementing location attachment in mood event.
 
 ### Glenn
 
@@ -26,6 +27,7 @@ The tasks to be completed for the next sprint.
 Work on completing the deleting of moods from the user history
 
 ### Evan
+* Implement location attachment Intent.
 
 ### Glenn
 
