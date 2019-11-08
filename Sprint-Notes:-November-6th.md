@@ -23,6 +23,7 @@ The tasks to be completed for the next sprint.
 ### Alex
 
 ### Animesh
+Work on completing the deleting of moods from the user history
 
 ### Evan
 
