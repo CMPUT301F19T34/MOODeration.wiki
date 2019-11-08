@@ -1,1 +1,1 @@
-![mockup](doc/Mockup-halfway.png)
+![mockup](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/Mockup-halfway.png)
