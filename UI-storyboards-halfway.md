@@ -1,1 +1,1 @@
-![](doc/Mockup-halfway.png)
+![mockup](doc/Mockup-halfway.png)
