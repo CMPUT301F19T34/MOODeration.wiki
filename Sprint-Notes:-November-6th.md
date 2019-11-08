@@ -27,7 +27,7 @@ The tasks to be completed for the next sprint.
 Work on completing the deleting of moods from the user history
 
 ### Evan
-* Implement location attachment Intent.
+* Implement location attachment intent tests.
 
 ### Glenn
 
