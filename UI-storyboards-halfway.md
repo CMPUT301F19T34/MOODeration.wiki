@@ -1,1 +1,1 @@
-Mockup
+![](doc/Mockup-halfway.png)
