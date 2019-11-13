@@ -43,31 +43,34 @@ public class MoodHistoryFragment extends Fragment {
 Each Fragment should have a corresponding ViewModel that feeds the UI data to display and handles user interactions. ViewModels act as intermediates between UI and the model classes.
 
 ```Java
-public class ExampleViewModel extends ViewModel {
-    private MutableLiveData<ExampleData> example;
-    private ExampleRepository exampleRepository = ExampleRepository.getInstance();
+public class MoodHistoryViewModel extends ViewModel {
+    private MutableLiveData<List<MoodEvent>> moodHistory;
+    private MoodHistoryRepository moodHistoryRepository;
 
-    public LiveData<Example> getData() {
-        if (example == null) {
-            example = new MutableLiveData<ExampleData>();
-            loadData();
-        }
-        return example;
+    public MoodHistoryViewModel() {
+        this.moodHistoryRepository = MoodHistoryRepository.getInstance();
     }
 
-    /**
-     * Define functions for other user interactions here.
-     * Methods that call a method from ExampleRepository
-     * should return a Task<>.
-     */
+    public LiveData<List<MoodEvent>> getMoodHistory() {
+        if (moodHistory == null) {
+            moodHistory = new MutableLiveData<>();
+            loadMoodHistory();
+        }
 
-    private void loadData() {
-        exampleRepository.getExample().addSnapshotListener(new EventListener<QuerySnapshot>() {
-            
-            @Override 
-            public void onEvent(@Nullable QuerySnapshot queryDocumentSnapshots, @Nullable FirebaseFireStoreException e) {
-                // post to live data here
-            }
+        return moodHistory;
+    }
+
+    public Task<Void> addMoodEvent(MoodEvent moodEvent) {
+        return moodHistoryRepository.addMoodEvent(moodEvent);
+    }
+
+    public Task<Void> deleteMoodEvent(MoodEvent moodEvent) {
+        return moodHistoryRepository.deleteMoodEvent(moodEvent);
+    }
+
+    private void loadMoodHistory() {
+        moodHistoryRepository.getMoodHistory().addSnapshotListener((queryDocumentSnapshots, e) -> {
+            // listener updates live data
         });
     }
 }
