@@ -126,7 +126,11 @@ public class MoodHistoryRepository {
 ## Data Access Objects
 Data access objects are referenced in the *Guide to app architecture* as the way Repository classes should interact with the database. While this may make sense with database used in the example, our application is simple enough that this is not be necessary. Firestore is also simple enough to make the extra layers of abstraction unnecessary.
 
+## Unit testing
+*TODO*
+
 ## References
 * [Guide to app architecture](https://developer.android.com/jetpack/docs/guide)
 * [Firebase Firestore Using View Models and LiveData (Kotlin, Android)](https://medium.com/@deepak140596/firebase-firestore-using-view-models-and-livedata-f9a012233917)
 * [How to make the perfect singleton](https://medium.com/@kevalpatel2106/how-to-make-the-perfect-singleton-de6b951dfdb0)
+* [Build local unit tests](https://developer.android.com/training/testing/unit-testing/local-unit-tests.html)
