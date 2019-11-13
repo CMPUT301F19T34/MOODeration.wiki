@@ -56,7 +56,13 @@ public class ExampleViewModel extends ViewModel {
      */
 
     private void loadData() {
-        exampleRepository.getExample().addSnapshotListener(EventListener)
+        exampleRepository.getExample().addSnapshotListener(new EventListener<QuerySnapshot>() {
+            
+            @Override 
+            public void onEvent(@Nullable QuerySnapshot queryDocumentSnapshots, @Nullable FirebaseFireStoreException e) {
+                // post to live data here
+            }
+        });
     }
 }
 ```
