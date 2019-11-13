@@ -29,5 +29,5 @@ The repository classes main role is to abstract the data sources from the rest o
 ```
 
 ## References
-* https://developer.android.com/jetpack/docs/guide
-* https://medium.com/@deepak140596/firebase-firestore-using-view-models-and-livedata-f9a012233917
+* [Guide to app architecture](https://developer.android.com/jetpack/docs/guide)
+* [Firebase Firestore Using View Models and LiveData (Kotlin, Android)](https://medium.com/@deepak140596/firebase-firestore-using-view-models-and-livedata-f9a012233917)
