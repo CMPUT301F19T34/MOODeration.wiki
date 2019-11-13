@@ -7,6 +7,8 @@ The app is designed around a single activity that handles navigation and dispatc
 * TODO discuss top level fragments
 * TODO update with actual example from source code
 
+**Note!** The code shown here is not final and may be changed as the project progresses.
+
 ## Fragments
 Each Fragment handles the UI for a different screen of the app. The navigation manager makes navigating between apps simpler and allows for useful features such as a navigation drawer.
 
@@ -69,6 +71,8 @@ public class ExampleViewModel extends ViewModel {
 
 ## Repositories
 The repository classes main role is to abstract the data sources from the rest of the application. Repository classes should be singletons.
+
+**Note!** The current implementation of the repository classes would require FirebaseAuth listeners to update the current user. One possible solution would be to inherit from an abstract class that enforces this behavior.
 
 ```Java
 public class ExampleRepository {
