@@ -113,13 +113,11 @@ public class MoodHistoryRepository {
     }
 
     public Task<Void> addMoodEvent(MoodEvent moodEvent) {
-        // TODO should MoodEvent should have a method for this
         String moodEventId = String.valueOf(moodEvent.getDate().getTime());
         return getMoodHistory().document(moodEventId).set(moodEvent);
     }
 
     public Task<Void> deleteMoodEvent(MoodEvent moodEvent) {
-        // TODO should MoodEvent should have a method for this
         String moodEventId = String.valueOf(moodEvent.getDate().getTime());
         return getMoodHistory().document(moodEventId).delete();
     }
