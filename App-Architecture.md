@@ -11,24 +11,98 @@ The app is designed around a single activity that handles navigation and dispatc
 Each Fragment handles the UI for a different screen of the app. The navigation manager makes navigating between apps simpler and allows for useful features such as a navigation drawer.
 
 ```Java
-// TODO
+public class ExampleFragment extends Fragment {
+    private ExampleViewModel viewModel;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        viewModel = ViewModelProviders.of(getActivity()).get(ExampleViewModel.class);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle saveInstanceState) {
+        View view = inflater.inflate(R.id.example_layout, container, false);
+
+        viewModel.getData().observe(this, liveData -> {
+            // update the UI
+        });
+
+        return view;
+    }
+}
 ```
 
 ## ViewModels
 Each Fragment should have a corresponding ViewModel that feeds the UI data to display and handles user interactions. ViewModels act as intermediates between UI and the model classes.
 
 ```Java
-// TODO
+public class ExampleViewModel extends ViewModel {
+    private MutableLiveData<ExampleData> example;
+    private ExampleRepository exampleRepository = ExampleRepository.getInstance();
+
+    public LiveData<Example> getData() {
+        if (example == null) {
+            example = new MutableLiveData<ExampleData>();
+            loadData();
+        }
+        return example;
+    }
+
+    /**
+     * Define functions for other user interactions here.
+     * Methods that call a method from ExampleRepository
+     * should return a Task<>.
+     */
+
+    private void loadData() {
+        exampleRepository.getExample().addSnapshotListener(EventListener)
+    }
+}
 ```
 
 ## Repositories
 The repository classes main role is to abstract the data sources from the rest of the application. Repository classes should be singletons.
 
 ```Java
-// TODO
+public class ExampleRepository {
+    private static ExampleRepository instance = null;
+
+    private ExampleRepository() {
+        // initialize class here
+    }
+
+    // The 'synchronized' modifer makes this method thread safe
+    public synchronized static ExampleRepository getInstance() {
+        if (instance == null) {
+            instance = ExampleRepository();
+        }
+
+        return instance;
+    }
+
+    private FirebaseFirestore database = Firebase.getInstance();
+    private FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+    // This will allow ExampleViewModel to set up a listener
+    public CollectionReference getExample() {
+        return database.collection("users").document(user.getId())
+            .collection("example");
+    }
+
+    /**
+     * All database interactions will occur through the repository
+     * classes. All methods that make a call to Firestore should
+     * return a Task<>.
+     */
+
+     public Task<Void> addExample() {
+        // update database here.
+     }
+}
 ```
 
-## Data Access Objects.
+## Data Access Objects
 Data access objects are referenced in the *Guide to app architecture* as the way Repository classes should interact with the database. While this may make sense with database used in the example, our application is simple enough that this is not be necessary. Firestore is also simple enough to make the extra layers of abstraction unnecessary.
 
 ## References
