@@ -13,21 +13,25 @@ The app is designed around a single activity that handles navigation and dispatc
 Each Fragment handles the UI for a different screen of the app. The navigation manager makes navigating between apps simpler and allows for useful features such as a navigation drawer.
 
 ```Java
-public class ExampleFragment extends Fragment {
-    private ExampleViewModel viewModel;
+public class MoodHistoryFragment extends Fragment {
+    private MoodHistoryViewModel viewModel;
+  
+    // other class members
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        viewModel = ViewModelProviders.of(getActivity()).get(ExampleViewModel.class);
+        viewModel = ViewModelProviders.of(getActivity()).get(MoodHistoryViewModel.class);
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle saveInstanceState) {
-        View view = inflater.inflate(R.id.example_layout, container, false);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.mood_history_layout, container, false);
 
-        viewModel.getData().observe(this, liveData -> {
-            // update the UI
+        // setup other UI elements (buttons, etc)
+
+        viewModel.getMoodHistory().observe(this, moodEvents -> {
+            // update UI
         });
 
         return view;
