@@ -82,41 +82,47 @@ The repository classes main role is to abstract the data sources from the rest o
 **Note!** The current implementation of the repository classes would require FirebaseAuth listeners to update the current user. One possible solution would be to inherit from an abstract class that enforces this behavior.
 
 ```Java
-public class ExampleRepository {
-    private static ExampleRepository instance = null;
+public class MoodHistoryRepository {
+    private static MoodHistoryRepository globalInstance = null;
 
-    private ExampleRepository() {
-        // initialize class here
-    }
+    private FirebaseFirestore database;
+    private FirebaseUser currentUser;
 
-    // The 'synchronized' modifer makes this method thread safe
-    public synchronized static ExampleRepository getInstance() {
-        if (instance == null) {
-            instance = ExampleRepository();
+    public synchronized static MoodHistoryRepository getInstance() {
+        if (globalInstance == null) {
+            globalInstance = new MoodHistoryRepository();
         }
 
-        return instance;
+        return globalInstance;
     }
 
-    private FirebaseFirestore database = Firebase.getInstance();
-    private FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+    // private default constructor
+    private MoodHistoryRepository() {
+        database = FirebaseFirestore.getInstance();
+        currentUser = FirebaseAuth.getInstance().getCurrentUser();
 
-    // This will allow ExampleViewModel to set up a listener
-    public CollectionReference getExample() {
-        return database.collection("users").document(user.getId())
-            .collection("example");
+        // listen for auth state change
+        FirebaseAuth.getInstance().addAuthStateListener(auth ->
+            currentUser = auth.getCurrentUser());
     }
 
-    /**
-     * All database interactions will occur through the repository
-     * classes. All methods that make a call to Firestore should
-     * return a Task<>.
-     */
+    public CollectionReference getMoodHistory() {
+        return database.collection("users")
+                .document(currentUser.getUid())
+                .collection("mood_history");
+    }
 
-     public Task<Void> addExample() {
-        // update database here.
-     }
-}
+    public Task<Void> addMoodEvent(MoodEvent moodEvent) {
+        // TODO should MoodEvent should have a method for this
+        String moodEventId = String.valueOf(moodEvent.getDate().getTime());
+        return getMoodHistory().document(moodEventId).set(moodEvent);
+    }
+
+    public Task<Void> deleteMoodEvent(MoodEvent moodEvent) {
+        // TODO should MoodEvent should have a method for this
+        String moodEventId = String.valueOf(moodEvent.getDate().getTime());
+        return getMoodHistory().document(moodEventId).delete();
+    }
 ```
 
 ## Data Access Objects
