@@ -39,6 +39,8 @@ public class MoodHistoryFragment extends Fragment {
 }
 ```
 
+*TODO* discuss intent testing.
+
 ## ViewModels
 Each Fragment should have a corresponding ViewModel that feeds the UI data to display and handles user interactions. ViewModels act as intermediates between UI and the model classes.
 
@@ -64,9 +66,7 @@ public class MoodHistoryViewModel extends ViewModel {
         return moodHistoryRepository.addMoodEvent(moodEvent);
     }
 
-    public Task<Void> deleteMoodEvent(MoodEvent moodEvent) {
-        return moodHistoryRepository.deleteMoodEvent(moodEvent);
-    }
+    // other methods
 
     private void loadMoodHistory() {
         moodHistoryRepository.getMoodHistory().addSnapshotListener((queryDocumentSnapshots, e) -> {
@@ -157,10 +157,7 @@ public class MoodHistoryRepository {
         return getMoodHistory().document(moodEventId).set(moodEvent);
     }
 
-    public Task<Void> deleteMoodEvent(MoodEvent moodEvent) {
-        String moodEventId = String.valueOf(moodEvent.getDate().getTime());
-        return getMoodHistory().document(moodEventId).delete();
-    }
+    // other methods
 ```
 
 Repositories classes need to be unit tested. The current approach uses the Tasks API to wait for asynchronous tasks to complete. **Note!** This is likely to change in the near future.
@@ -171,13 +168,7 @@ public class MoodHistoryRepositoryTest {
     private MoodHistoryRepository moodHistoryRepository;
     private ParticipantRepository participantRepository;
 
-    private MoodEvent mockMoodEvent() {
-        return new MoodEvent(
-                new Date(),
-                EmotionalState.HAPPY,
-                SocialSituation.NONE,
-                "No reason");
-    }
+    // mocking methods
 
     @Before
     public void setUp() throws InterruptedException, ExecutionException {
@@ -203,17 +194,6 @@ public class MoodHistoryRepositoryTest {
         assertEquals(moodEvent,
                 Tasks.await(moodHistoryRepository.getMoodHistory().get())
                         .iterator().next().toObject(MoodEvent.class));
-    }
-
-    @Test
-    public void testDeleteMoodEvent() throws ExecutionException, InterruptedException {
-        MoodEvent moodEvent = mockMoodEvent();
-
-        moodHistoryRepository.addMoodEvent(moodEvent);
-        assertEquals(1, Tasks.await(moodHistoryRepository.getMoodHistory().get()).size());
-
-        moodHistoryRepository.deleteMoodEvent(moodEvent);
-        assertEquals(0, Tasks.await(moodHistoryRepository.getMoodHistory().get()).size());
     }
 }
 
