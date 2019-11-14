@@ -76,10 +76,50 @@ public class MoodHistoryViewModel extends ViewModel {
 }
 ```
 
+ViewModel classes should be unit tested. The current approach uses the Tasks API to wait for asynchronous tasks to complete and Mockito to mock observers. **Note!** This is likely to change in the near future.
+
+```Java
+@RunWith(JUnit4.class)
+public class MoodHistoryViewModelTest {
+    private MoodHistoryViewModel moodHistoryViewModel;
+    @Mock
+    private Observer<List<MoodEvent>> observer;
+
+    @Rule
+    public InstantTaskExecutorRule instantTaskExecutorRule = new InstantTaskExecutorRule();
+
+    // testing helper functions
+
+    @Before
+    public void setUp() throws ExecutionException, InterruptedException {
+        // sign in as an anonymous user
+        Tasks.await(FirebaseAuth.getInstance().signInAnonymously());
+        Participant participant = new Participant(
+                FirebaseAuth.getInstance().getUid(), "user");
+
+        MockitoAnnotations.initMocks(this);
+
+        moodHistoryViewModel = new MoodHistoryViewModel();
+        moodHistoryViewModel.getMoodHistory().observeForever(observer);
+
+        ParticipantRepository participantRepository = new ParticipantRepository();
+        Tasks.await(participantRepository.remove(participant).continueWith(
+                task -> participantRepository.add(participant)));
+    }
+
+    @Test
+    public void testAddMoodEvent() throws ExecutionException, InterruptedException {
+        MoodEvent moodEvent = mockMoodEvent();
+        Tasks.await(moodHistoryViewModel.addMoodEvent(moodEvent));
+
+        // check mood event was added
+        assertEquals(moodEvent, moodHistoryViewModel.getMoodHistory().getValue().get(0));
+    }
+}
+```
+
 ## Repositories
 The repository classes main role is to abstract the data sources from the rest of the application. Repository classes should be singletons.
-
-**Note!** The current implementation of the repository classes would require FirebaseAuth listeners to update the current user. One possible solution would be to inherit from an abstract class that enforces this behavior.
 
 ```Java
 public class MoodHistoryRepository {
@@ -123,14 +163,68 @@ public class MoodHistoryRepository {
     }
 ```
 
+Repositories classes need to be unit tested. The current approach uses the Tasks API to wait for asynchronous tasks to complete. **Note!** This is likely to change in the near future.
+
+```Java
+@RunWith(JUnit4.class)
+public class MoodHistoryRepositoryTest {
+    private MoodHistoryRepository moodHistoryRepository;
+    private ParticipantRepository participantRepository;
+
+    private MoodEvent mockMoodEvent() {
+        return new MoodEvent(
+                new Date(),
+                EmotionalState.HAPPY,
+                SocialSituation.NONE,
+                "No reason");
+    }
+
+    @Before
+    public void setUp() throws InterruptedException, ExecutionException {
+        moodHistoryRepository = MoodHistoryRepository.getInstance();
+        participantRepository = new ParticipantRepository();
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        Tasks.await(auth.signInAnonymously());
+
+        Participant participant = new Participant(auth.getUid(), "user");
+        Tasks.await(participantRepository.remove(participant).continueWith(
+                task -> participantRepository.add(participant)));
+    }
+
+    @Test
+    public void testAddMoodEvent() throws ExecutionException, InterruptedException {
+        MoodEvent moodEvent = mockMoodEvent();
+
+        assertEquals(0, Tasks.await(moodHistoryRepository.getMoodHistory().get()).size());
+
+        moodHistoryRepository.addMoodEvent(moodEvent);
+        assertEquals(moodEvent,
+                Tasks.await(moodHistoryRepository.getMoodHistory().get())
+                        .iterator().next().toObject(MoodEvent.class));
+    }
+
+    @Test
+    public void testDeleteMoodEvent() throws ExecutionException, InterruptedException {
+        MoodEvent moodEvent = mockMoodEvent();
+
+        moodHistoryRepository.addMoodEvent(moodEvent);
+        assertEquals(1, Tasks.await(moodHistoryRepository.getMoodHistory().get()).size());
+
+        moodHistoryRepository.deleteMoodEvent(moodEvent);
+        assertEquals(0, Tasks.await(moodHistoryRepository.getMoodHistory().get()).size());
+    }
+}
+
+```
+
 ## Data Access Objects
 Data access objects are referenced in the *Guide to app architecture* as the way Repository classes should interact with the database. While this may make sense with database used in the example, our application is simple enough that this is not be necessary. Firestore is also simple enough to make the extra layers of abstraction unnecessary.
-
-## Unit testing
-*TODO*
 
 ## References
 * [Guide to app architecture](https://developer.android.com/jetpack/docs/guide)
 * [Firebase Firestore Using View Models and LiveData (Kotlin, Android)](https://medium.com/@deepak140596/firebase-firestore-using-view-models-and-livedata-f9a012233917)
 * [How to make the perfect singleton](https://medium.com/@kevalpatel2106/how-to-make-the-perfect-singleton-de6b951dfdb0)
 * [Build local unit tests](https://developer.android.com/training/testing/unit-testing/local-unit-tests.html)
+* [Unit Testing for ViewModel](https://medium.com/mindorks/unit-testing-for-viewmodel-19f4d76b20d4)
