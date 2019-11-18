@@ -13,6 +13,11 @@ The tasks that were completed for this sprint.
 
 ### Mitchell
 
+* Database working
+* User search and profiles
+* Following
+
+
 ### Ryan
 * Create pull-request with master
 * Implement a navigation drawer in the application.
