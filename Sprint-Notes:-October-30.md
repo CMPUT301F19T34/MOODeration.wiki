@@ -3,6 +3,7 @@
 The tasks that were completed for this sprint.
 
 ### Alex
+* Login/signup screen
 
 ### Animesh
 
@@ -27,6 +28,7 @@ The tasks that were completed for this sprint.
 The tasks to be completed for the next sprint.
 
 ### Alex
+* Finish unit tests/intent tests/documentation for authentication
 
 ### Animesh
 
