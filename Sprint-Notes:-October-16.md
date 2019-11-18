@@ -31,6 +31,7 @@ The tasks that were completed for this sprint.
 The tasks to be completed for the next sprint.
 
 ### Alex
+* Investigate firebase authentication
 
 ### Animesh
 * Complete the User Interface Mockup
