@@ -3,6 +3,7 @@
 The tasks that were completed for this sprint.
 
 ### Alex
+Authentication works
 
 ### Animesh
 
