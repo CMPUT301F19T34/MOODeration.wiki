@@ -36,6 +36,8 @@ Work on completing the deleting of moods from the user history
 * Add definitions for follow and follower in glossary.
 
 ### Glenn
+* Edit mood event details
+* Test edit mood event
 
 ### Mitchell
 
