@@ -6,8 +6,6 @@ Defines special terminology used by MOODeration.
 
 **Follower:** a participant who I have granted permission to view my most recent mood event.
 
-**Followee:** a participant who I follow.
-
 **Mood Event:** consists of a date and time, an emotional state, a reason (optional), and a social situation (optional).
 
 **Mood History:** shows a list of past Mood Events in reverse chronological order (most recent coming first).
