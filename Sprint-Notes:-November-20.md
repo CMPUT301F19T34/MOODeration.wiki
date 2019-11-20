@@ -22,7 +22,7 @@
 ### Alex
 
 ### Animesh
-
+Continue picture functionality
 ### Evan
 * Finish work viewing friends most recent mood events
 
