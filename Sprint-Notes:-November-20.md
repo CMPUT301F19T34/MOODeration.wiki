@@ -5,6 +5,7 @@
 ### Animesh
 
 ### Evan
+* Begin work on viewing friends most recent mood event
 
 ### Glenn
 
@@ -23,6 +24,7 @@
 ### Animesh
 
 ### Evan
+* Finish work viewing friends most recent mood events
 
 ### Glenn
 
