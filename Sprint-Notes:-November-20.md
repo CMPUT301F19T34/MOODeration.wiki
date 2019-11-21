@@ -32,6 +32,8 @@ Continue picture functionality
 * Colors and emoticons for each mood throughout the app
 
 ### Mitchell
+* Map of mood history
+* Map of followed participant's recent moods
 
 ### Ryan
 * Improving intent tests
