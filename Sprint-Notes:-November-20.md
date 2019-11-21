@@ -8,6 +8,8 @@
 * Begin work on viewing friends most recent mood event
 
 ### Glenn
+* Testing of mood event editing
+* Implemented mood event delete
 
 ### Mitchell
 
@@ -27,6 +29,7 @@ Continue picture functionality
 * Finish work viewing friends most recent mood events
 
 ### Glenn
+* Colors and emoticons for each mood throughout the app
 
 ### Mitchell
 
