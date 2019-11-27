@@ -26,7 +26,7 @@
 ### Animesh
 Continue picture functionality
 ### Evan
-* Finish work viewing friends most recent mood events
+* Bug Fixes
 
 ### Glenn
 * Colors and emoticons for each mood throughout the app
