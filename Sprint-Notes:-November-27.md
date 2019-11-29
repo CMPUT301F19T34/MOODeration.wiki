@@ -7,6 +7,8 @@
 ### Evan
 
 ### Glenn
+* Consistent colors and emoticons
+* Expandable list of followed moods
 
 ### Mitchell
 
@@ -24,6 +26,7 @@
 ### Evan
 
 ### Glenn
+* Final UI mockup
 
 ### Mitchell
 
