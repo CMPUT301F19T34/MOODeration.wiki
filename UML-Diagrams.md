@@ -13,7 +13,7 @@
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/activities.svg)
 
 ### Find Participant
-![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/find-participants.svg)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/find-participant.svg)
 
 ### Follow Requests
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/follow-requests.svg)
