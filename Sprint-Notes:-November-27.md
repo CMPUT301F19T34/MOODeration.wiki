@@ -23,7 +23,7 @@
 ### Alex
 
 ### Animesh
-
+Intent Testing for adding and deleting pictures
 ### Evan
 
 ### Glenn
