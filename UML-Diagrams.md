@@ -13,16 +13,16 @@
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/activities.svg)
 
 ### Find Participant
-(https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/find-participants.svg)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/find-participants.svg)
 
 ### Follow Requests
-(https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/follow-requests.svg)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/follow-requests.svg)
 
 ### Followed Moods
-(https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/followed-moods.svg)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/followed-moods.svg)
 
 ### Mood Event
-(https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/mood-event.svg)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/mood-event.svg)
 
 ### Mood History
-(https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/mood-history.svg)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/mood-history.svg)
