@@ -12,6 +12,9 @@
 ### Activities
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/activities.svg)
 
+### Authentication
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/auth.png)
+
 ### Find Participant
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/find-participant.svg)
 
