@@ -24,7 +24,7 @@
 ### Followed Moods
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/followed-moods.svg)
 
-### Mood Event
+### Mood Event 
 ![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/uml/final/mood-event.svg)
 
 ### Mood History
