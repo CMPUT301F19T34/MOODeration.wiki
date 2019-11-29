@@ -4,7 +4,7 @@ Defines special terminology used by MOODeration.
 
 **Follow:** have the ability to view that participants most recent mood event.
 
-**Followed Mood Event:** The most recent mood event of a participant whom I am following.
+**Followed Mood Event:** The most recent mood event of a participant whom I am following. Synonymous with **Followed Mood**.
 
 **Followed Moods:** A list of my followed moods, in reverse chronological order.
 
