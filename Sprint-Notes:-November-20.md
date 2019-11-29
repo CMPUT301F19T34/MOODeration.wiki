@@ -24,7 +24,7 @@ Testing of mood deletion
 ### Alex
 
 ### Animesh
-Continue picture functionality
+Implement adding pictures
 ### Evan
 * Bug Fixes
 
