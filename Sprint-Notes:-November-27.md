@@ -11,6 +11,7 @@
 * Expandable list of followed moods
 
 ### Mitchell
+* Map of mood history
 
 ### Ryan
 * Add picture to mood events
@@ -29,6 +30,7 @@
 * Final UI mockup
 
 ### Mitchell
+* Map of followed moods
 
 ### Ryan
 
