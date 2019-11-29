@@ -1,1 +1,1 @@
-![](doc/UI-mockups/overview.png)
+![](https://github.com/CMPUT301F19T34/MOODeration/blob/master/doc/UI-mockups/overview.png)
